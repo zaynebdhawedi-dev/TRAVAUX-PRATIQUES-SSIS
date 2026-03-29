@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost HumanResources ADO NET"
+  DTS:DTSID="{B61E1D2E-7C3F-407B-A2D3-A41A317493CC}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=HumanResources;Integrated Security=True;Application Name=SSIS-AdventureWorksETL-{B61E1D2E-7C3F-407B-A2D3-A41A317493CC}localhost.HumanResources;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

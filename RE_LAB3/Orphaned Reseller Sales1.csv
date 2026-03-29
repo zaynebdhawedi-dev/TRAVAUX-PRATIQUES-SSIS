@@ -1,0 +1,1 @@
+ProductKey,CustomerKey,SalesOrderNumber,SalesOrderLineNumber,OrderQuantity,UnitPrice,OrderDate,ShipDate,PaymentType,Sales Amount

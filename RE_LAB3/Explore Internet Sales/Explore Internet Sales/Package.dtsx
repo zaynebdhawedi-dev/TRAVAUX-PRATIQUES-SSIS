@@ -1,0 +1,121 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/29/2024 7:55:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ZAYNEB_DHAWEDI"
+  DTS:CreatorName="ZAYNEB_DHAWEDI\zayne"
+  DTS:DTSID="{1D741914-1AB2-430F-B806-FEC7092AD1EA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{44B66F21-5982-441C-B1C0-72B991FC3C2D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Internet Sales Data Profile.xml]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{556F415E-3145-4FA8-98F6-EE3FF8DE3F2D}"
+      DTS:ObjectName="Internet Sales Data Profile.xml">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:FileUsageType="1"
+          DTS:ConnectionString="C:\Users\zayne\Desktop\ATELIER DW\LAB03\Lab03\Lab03\ETL\Internet Sales Data Profile.xml" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Profiling Task"
+      DTS:CreationName="Microsoft.DataProfilingTask"
+      DTS:Description="Data Profiling Task"
+      DTS:DTSID="{2E07CBEB-BCF0-4EF9-A18B-DCC89E0C4ADC}"
+      DTS:ExecutableType="Microsoft.DataProfilingTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Profiling Task"
+      DTS:TaskContact="Data Profiling Task; Microsoft Corporation; SQL Server 2016; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <DataProfilingTaskData
+          Destination="Internet Sales Data Profile.xml"
+          OverwriteDestination="True">
+          <ProfileInput><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<DataProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources />
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnStatisticsProfileRequest ID="StatisticsReq">
+        <DataSourceID>{7591B160-3154-4EBA-82DE-CF978039551F}</DataSourceID>
+        <Table Schema="dbo" Table="SalesOrderHeader" />
+        <Column IsWildCard="false" ColumnName="OrderDate" />
+      </ColumnStatisticsProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{7591B160-3154-4EBA-82DE-CF978039551F}</DataSourceID>
+        <Table Schema="dbo" Table="Customers" />
+        <Column IsWildCard="false" ColumnName="AddressLine1" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{7591B160-3154-4EBA-82DE-CF978039551F}</DataSourceID>
+        <Table Schema="dbo" Table="Customers" />
+        <Column IsWildCard="false" ColumnName="AddressLine2" />
+      </ColumnNullRatioProfileRequest>
+      <InclusionProfileRequest ID="InclusionReq">
+        <SubsetDataSourceID>{7591B160-3154-4EBA-82DE-CF978039551F}</SubsetDataSourceID>
+        <SubsetTable Schema="dbo" Table="SalesOrderHeader" />
+        <SubsetColumns>
+          <Column IsWildCard="false" ColumnName="PaymentType" />
+        </SubsetColumns>
+        <SupersetDataSourceID>{7591B160-3154-4EBA-82DE-CF978039551F}</SupersetDataSourceID>
+        <SupersetTable Schema="dbo" Table="PaymentTypes" />
+        <SupersetColumns>
+          <Column IsWildCard="false" ColumnName="PaymentTypeKey" />
+        </SupersetColumns>
+        <InclusionThresholdSetting>None</InclusionThresholdSetting>
+        <InclusionStrengthThreshold>0.95</InclusionStrengthThreshold>
+        <SupersetColumnsKeyThresholdSetting>None</SupersetColumnsKeyThresholdSetting>
+        <SupersetColumnsKeyThreshold>0.95</SupersetColumnsKeyThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </InclusionProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles />
+  </DataProfileOutput>
+</DataProfile>]]></ProfileInput>
+        </DataProfilingTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Data Profiling Task"
+          TopLeft="59.7857152101945,135.805884180432" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

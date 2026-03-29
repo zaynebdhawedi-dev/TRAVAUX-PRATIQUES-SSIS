@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<DataProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources>
+    <DtsDataSource ID="{0F764723-03E2-433D-97CF-41FD9CF0895F}" Name="(local).InternetSales 1">
+      <DtsConnectionManagerID>(local).InternetSales 1</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{42466208-3C15-4D62-82DC-E9C034F3223D}" Name="Internet Sales Data Profile.xml">
+      <DtsConnectionManagerID>Internet Sales Data Profile.xml</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{1D1576E9-5945-4F0E-9A86-C88A778BE44B}" Name="(local).InternetSales">
+      <DtsConnectionManagerID>(local).InternetSales</DtsConnectionManagerID>
+    </DtsDataSource>
+  </DataSources>
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnStatisticsProfileRequest ID="StatisticsReq">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table Schema="dbo" Table="SalesOrderHeader" />
+        <Column IsWildCard="false" ColumnName="OrderDate" />
+      </ColumnStatisticsProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table Schema="dbo" Table="Customers" />
+        <Column IsWildCard="false" ColumnName="AddressLine1" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table Schema="dbo" Table="Customers" />
+        <Column IsWildCard="false" ColumnName="AddressLine2" />
+      </ColumnNullRatioProfileRequest>
+      <InclusionProfileRequest ID="InclusionReq">
+        <SubsetDataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</SubsetDataSourceID>
+        <SubsetTable Schema="dbo" Table="SalesOrderHeader" />
+        <SubsetColumns>
+          <Column IsWildCard="false" ColumnName="PaymentType" />
+        </SubsetColumns>
+        <SupersetDataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</SupersetDataSourceID>
+        <SupersetTable Schema="dbo" Table="PaymentTypes" />
+        <SupersetColumns>
+          <Column IsWildCard="false" ColumnName="PaymentTypeKey" />
+        </SupersetColumns>
+        <InclusionThresholdSetting>None</InclusionThresholdSetting>
+        <InclusionStrengthThreshold>0.95</InclusionStrengthThreshold>
+        <SupersetColumnsKeyThresholdSetting>None</SupersetColumnsKeyThresholdSetting>
+        <SupersetColumnsKeyThreshold>0.95</SupersetColumnsKeyThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </InclusionProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles>
+      <ColumnLengthDistributionProfile ProfileRequestID="LengthDistReq" IsExact="true">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table DataSource="(local)" Database="InternetSales" Schema="dbo" Table="Customers" RowCount="18485" />
+        <Column Name="AddressLine1" SqlDbType="NVarChar" MaxLength="120" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+        <MinLength>8</MinLength>
+        <MaxLength>33</MaxLength>
+        <LengthDistribution>
+          <LengthDistributionItem>
+            <Length>23</Length>
+            <Count>335</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>29</Length>
+            <Count>33</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>15</Length>
+            <Count>1649</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>9</Length>
+            <Count>61</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>32</Length>
+            <Count>32</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>26</Length>
+            <Count>84</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>12</Length>
+            <Count>648</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>21</Length>
+            <Count>1142</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>27</Length>
+            <Count>36</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>24</Length>
+            <Count>200</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>18</Length>
+            <Count>2281</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>30</Length>
+            <Count>40</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>10</Length>
+            <Count>240</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>19</Length>
+            <Count>1922</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>25</Length>
+            <Count>171</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>13</Length>
+            <Count>970</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>22</Length>
+            <Count>759</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>33</Length>
+            <Count>9</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>16</Length>
+            <Count>2221</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>17</Length>
+            <Count>2360</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>31</Length>
+            <Count>70</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>11</Length>
+            <Count>262</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>20</Length>
+            <Count>1639</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>28</Length>
+            <Count>28</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>14</Length>
+            <Count>1288</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>8</Length>
+            <Count>5</Count>
+          </LengthDistributionItem>
+        </LengthDistribution>
+      </ColumnLengthDistributionProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table DataSource="(local)" Database="InternetSales" Schema="dbo" Table="Customers" RowCount="18485" />
+        <Column Name="AddressLine2" SqlDbType="NVarChar" MaxLength="120" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>18173</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</DataSourceID>
+        <Table DataSource="(local)" Database="InternetSales" Schema="dbo" Table="SalesOrderHeader" RowCount="27659" />
+        <Column Name="OrderDate" SqlDbType="DateTime" MaxLength="0" Precision="255" Scale="255" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>2001-07-01T00:00:00.0000000</MinValue>
+        <MaxValue>2004-07-31T00:00:00.0000000</MaxValue>
+      </ColumnStatisticsProfile>
+      <InclusionProfile IsExact="true" ProfileRequestID="InclusionReq">
+        <SubsetDataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</SubsetDataSourceID>
+        <SubsetTable DataSource="(local)" Database="InternetSales" Schema="dbo" Table="SalesOrderHeader" RowCount="27659" />
+        <SubsetColumns>
+          <Column Name="PaymentType" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </SubsetColumns>
+        <SupersetDataSourceID>{0F764723-03E2-433D-97CF-41FD9CF0895F}</SupersetDataSourceID>
+        <SupersetTable Schema="dbo" Table="PaymentTypes" RowCount="-1" />
+        <SupersetColumns>
+          <Column Name="PaymentTypeKey" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="false" StringCompareOptions="0" />
+        </SupersetColumns>
+        <IsExactInclusion>false</IsExactInclusion>
+        <InclusionStrength>0.946780433132073</InclusionStrength>
+        <InclusionViolations>
+          <MultiColumnValueDistributionItem>
+            <ColumnValues>
+              <ColumnValue>0</ColumnValue>
+            </ColumnValues>
+            <Count>1472</Count>
+          </MultiColumnValueDistributionItem>
+        </InclusionViolations>
+      </InclusionProfile>
+    </Profiles>
+  </DataProfileOutput>
+</DataProfile>

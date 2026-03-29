@@ -1,0 +1,10 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.InternetSales"
+  DTS:DTSID="{3B625FF4-4A62-4A58-A796-DC6287766F0F}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=InternetSales;Integrated Security=True;Application Name=SSIS-Explore Internet Sales-{3B625FF4-4A62-4A58-A796-DC6287766F0F}localhost.InternetSales;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
